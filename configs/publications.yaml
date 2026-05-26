@@ -129,7 +129,7 @@
   image: /imgs/publications/2026-ICML-dropoutts.jpg
   link: ''
 
-- title: 'Image Test-Time Learning of Causal Structure from Interventional Data'
+- title: 'Test-Time Learning of Causal Structure from Interventional Data'
   authors: 'Wei Chen, Rui Ding, Huang Bojun, Yuxuan Liang, Yang Zhang, Qiang Fu, Shi Han, Dongmei Zhang'
   venue: ICML 2026
   year: 2026
@@ -139,7 +139,7 @@
   image: /imgs/publications/2026-ICML-image-test-time.jpg
   link: ''
 
-- title: 'PastTS-Memory: Plug-and-Play Memory for Time Series Foundation Models'
+- title: 'TS-Memory: Plug-and-Play Memory for Time Series Foundation Models'
   authors: 'Sisuo Lyu+, Siru Zhong+, Tiegang Chen, Weilin Ruan, Qingxiang Liu, Taiqiang Lv, Qingsong Wen, Raymond Chi-Wing Wong, Yuxuan Liang*'
   venue: KDD 2026
   year: 2026
@@ -182,98 +182,6 @@
   image: /imgs/publications/2026-KDD-hierarchical-rl-delivery.jpg
   link: ''
 
-- title: 'SAMBA'
-  authors: 'Haomin Wen+, Zihao Zhong+, Yiji Zhao, Siru Zhong, Xiyue Zhang, Ming Jin, Yuxuan Liang*, Qingsong Wen'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - time-series
-  image: /imgs/publications/2026-KDD-samba.jpg
-  link: ''
-
-- title: 'CityPulse'
-  authors: 'Kunyuan Zhang, Hongyuan Su, Jiuxun Yang, Yijian Mao, Wenjun Wang, Yanwei Yu, Yuxuan Liang'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  image: /imgs/publications/2026-KDD-citypulse.jpg
-  link: ''
-
-- title: 'BeyondImitation'
-  authors: 'Yihang Yang, Xixuan Hao, Yuan Feng, Sijie Ruan, Chenyu Zhang, Yuxuan Liang'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  - others
-  image: /imgs/publications/2026-KDD-beyond-imitation.jpg
-  link: ''
-
-- title: 'MOEBar'
-  authors: 'Zhaoyang Liu, Hongyuan Su, Kunyuan Zhang, Qihang Zhou, Shasha Li, Guiquan Liu, Yuxuan Liang, Junxiang Zhu'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  image: /imgs/publications/2026-KDD-moebar.jpg
-  link: ''
-
-- title: 'UrbanVLP-native'
-  authors: 'Zezhou Wang, Haomin Wen, Zhizhong Peng, Siru Zhong, Yuxuan Liang'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  image: /imgs/publications/2026-KDD-urbanvlp-native.jpg
-  link: ''
-
-- title: 'UrbanVLP-delivery'
-  authors: 'Siyi Zhou+, Chenxi Liu+, Zezhou Wang, Haomin Wen, Yuxuan Liang'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  image: /imgs/publications/2026-KDD-urbanvlp-delivery.jpg
-  link: ''
-
-- title: 'FOUNDER'
-  authors: 'Junming Fan, Haomin Wen, Jiuxun Yang, Zhaoyang Liu, Yuxuan Liang, Yanwei Yu'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  - time-series
-  image: /imgs/publications/2026-KDD-founder.jpg
-  link: ''
-
-- title: 'Pre-Trained Model for Trajectory'
-  authors: 'Siru Zhong+, Haomin Wen+, Yihong Yang, Jintao Ke, Yuxuan Liang*'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  - time-series
-  image: /imgs/publications/2026-KDD-pre-trained-model-for-trajectory.jpg
-  link: ''
-
-- title: 'DREAMTS'
-  authors: 'Jinyang Li, Siru Zhong, Hongyuan Su, Yuxuan Liang, Qingsong Wen*'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - time-series
-  image: /imgs/publications/2026-KDD-dreamts.jpg
-  link: ''
 - title: Bayesian-Driven Graph Reasoning for Active Radio Map Construction
   authors: 'Wenlihan Lu, Shijian Gao, Miaowen Wen, Yuxuan Liang, Liuqing Yang, Chan-Byoung Chae, H Vincent Poor'
   venue: WCSP 2025
