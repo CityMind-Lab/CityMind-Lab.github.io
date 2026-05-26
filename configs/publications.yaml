@@ -3,6 +3,90 @@
 #         is_journal (true=blue venue, false=red), categories (list, see below), image, link? (paper URL, used on title)
 # categories: use at least one of [stm, time-series, multimodal, graph, survey, others]. Papers appear in the matching tab (e.g. stm -> Spatio-Temporal Data Mining). Same year, same category: journals (is_journal: true) are shown first.
 
+- title: 'PnP-Corrector: A Universal Correction Framework for Coupled Spatiotemporal Forecasting'
+  authors: 'Hao Wu, Fan Xu, Yuxu Lu, Penghao Zhao, Fan Zhang, Hao Jia, Yuxuan Liang, Ruijian Gou, Qingsong Wen, Xian Wu, Xiaomeng Huang, Yuan Gao'
+  venue: ICML 2026
+  year: 2026
+  is_journal: false
+  categories:
+  - stm
+  - time-series
+  image: /imgs/publications/2026-ICML-pnp-corrector.jpg
+  link: ''
+
+- title: 'Sonar-TS: Search-Then-Verify Natural Language Querying for Time Series Databases'
+  authors: 'Zhao Tan, Yiji Zhao, Shiyu Wang, Chang Xu, Yuxuan Liang, Xiping Liu, Shirui Pan, Ming Jin'
+  venue: ICML 2026
+  year: 2026
+  is_journal: false
+  categories:
+  - time-series
+  image: /imgs/publications/2026-ICML-sonar-ts.jpg
+  link: ''
+
+- title: 'DropoutTS: Sample-Adaptive Dropout for Robust Time Series Forecasting'
+  authors: 'Siru Zhong, Yiqiu Liu, Zhiqing Cui, Zezhi Shao, Fei Wang, Qingsong Wen, Yuxuan Liang'
+  venue: ICML 2026
+  year: 2026
+  is_journal: false
+  categories:
+  - time-series
+  image: /imgs/publications/2026-ICML-dropoutts.jpg
+  link: ''
+
+- title: 'Test-Time Learning of Causal Structure from Interventional Data'
+  authors: 'Wei Chen, Rui Ding, Huang Bojun, Yuxuan Liang, Yang Zhang, Qiang Fu, Shi Han, Dongmei Zhang'
+  venue: ICML 2026
+  year: 2026
+  is_journal: false
+  categories:
+  - others
+  image: /imgs/publications/2026-ICML-image-test-time.jpg
+  link: ''
+
+- title: 'TS-Memory: Plug-and-Play Memory for Time Series Foundation Models'
+  authors: 'Sisuo Lyu+, Siru Zhong+, Tiegang Chen, Weilin Ruan, Qingxiang Liu, Taiqiang Lv, Qingsong Wen, Raymond Chi-Wing Wong, Yuxuan Liang*'
+  venue: KDD 2026
+  year: 2026
+  is_journal: false
+  categories:
+  - time-series
+  image: /imgs/publications/2026-KDD-pastts-memory.jpg
+  link: ''
+
+- title: 'UrbanFM: Scaling Urban Spatio-Temporal Foundation Models'
+  authors: 'Wei Chen, Yuqian Wu, Junle Chen, Xiaofang Zhou, Yuxuan Liang'
+  venue: KDD 2026
+  year: 2026
+  is_journal: false
+  categories:
+  - stm
+  - time-series
+  image: /imgs/publications/2026-KDD-urbanfm.jpg
+  link: ''
+
+- title: 'Multi-Agent Collaborative Reasoning with Tool-Augmented Evidence for Urban Region Profiling'
+  authors: 'Xixuan Hao, Yutian Jiang, Jiabo Liu, Yihang Yang, Guangyin Jin, Song Gao, Yuxuan Liang'
+  venue: KDD 2026
+  year: 2026
+  is_journal: false
+  categories:
+  - stm
+  - multimodal
+  image: /imgs/publications/2026-KDD-multi-agent-urban.jpg
+  link: ''
+
+- title: 'Hierarchical Reinforcement Learning for Cooperative Air-Ground Delivery in Urban System'
+  authors: 'Songxin Lei, Chunming Ma, Haomin Wen, Yexin Li, Lizhenghe Chen, Qianyu Yang, Fugee Tsung, Lei Chen, Sijie Ruan*, Yuxuan Liang*'
+  venue: KDD 2026
+  year: 2026
+  is_journal: false
+  categories:
+  - stm
+  - others
+  image: /imgs/publications/2026-KDD-hierarchical-rl-delivery.jpg
+  link: ''
+
 - title: 'Efficient High-Dimensional Time Series Forecasting with Transformers: A Channel Reordering Perspective'
   authors: Yuchen Fang, Shiyu Wang, Yuxuan Liang, Zhou Ye, Yang Xiang, Yan Zhao, Kai Zheng
   venue: WWW 2026
@@ -96,90 +180,6 @@
   categories:
   - stm
   image: /imgs/publications/2026-ICDE-damba-st-domain-adaptive-mamba.jpg
-  link: ''
-
-- title: 'PnP-Corrector: A Universal Correction Framework for Coupled Spatiotemporal Forecasting'
-  authors: 'Hao Wu, Fan Xu, Yuxu Lu, Penghao Zhao, Fan Zhang, Hao Jia, Yuxuan Liang, Ruijian Gou, Qingsong Wen, Xian Wu, Xiaomeng Huang, Yuan Gao'
-  venue: ICML 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  - time-series
-  image: /imgs/publications/2026-ICML-pnp-corrector.jpg
-  link: ''
-
-- title: 'Sonar-TS: Search-Then-Verify Natural Language Querying for Time Series Databases'
-  authors: 'Zhao Tan, Yiji Zhao, Shiyu Wang, Chang Xu, Yuxuan Liang, Xiping Liu, Shirui Pan, Ming Jin'
-  venue: ICML 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - time-series
-  image: /imgs/publications/2026-ICML-sonar-ts.jpg
-  link: ''
-
-- title: 'DropoutTS: Sample-Adaptive Dropout for Robust Time Series Forecasting'
-  authors: 'Siru Zhong, Yiqiu Liu, Zhiqing Cui, Zezhi Shao, Fei Wang, Qingsong Wen, Yuxuan Liang'
-  venue: ICML 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - time-series
-  image: /imgs/publications/2026-ICML-dropoutts.jpg
-  link: ''
-
-- title: 'Test-Time Learning of Causal Structure from Interventional Data'
-  authors: 'Wei Chen, Rui Ding, Huang Bojun, Yuxuan Liang, Yang Zhang, Qiang Fu, Shi Han, Dongmei Zhang'
-  venue: ICML 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - others
-  image: /imgs/publications/2026-ICML-image-test-time.jpg
-  link: ''
-
-- title: 'TS-Memory: Plug-and-Play Memory for Time Series Foundation Models'
-  authors: 'Sisuo Lyu+, Siru Zhong+, Tiegang Chen, Weilin Ruan, Qingxiang Liu, Taiqiang Lv, Qingsong Wen, Raymond Chi-Wing Wong, Yuxuan Liang*'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - time-series
-  image: /imgs/publications/2026-KDD-pastts-memory.jpg
-  link: ''
-
-- title: 'UrbanFM: Scaling Urban Spatio-Temporal Foundation Models'
-  authors: 'Wei Chen, Yuqian Wu, Junle Chen, Xiaofang Zhou, Yuxuan Liang'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  - time-series
-  image: /imgs/publications/2026-KDD-urbanfm.jpg
-  link: ''
-
-- title: 'Multi-Agent Collaborative Reasoning with Tool-Augmented Evidence for Urban Region Profiling'
-  authors: 'Xixuan Hao, Yutian Jiang, Jiabo Liu, Yihang Yang, Guangyin Jin, Song Gao, Yuxuan Liang'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  - multimodal
-  image: /imgs/publications/2026-KDD-multi-agent-urban.jpg
-  link: ''
-
-- title: 'Hierarchical Reinforcement Learning for Cooperative Air-Ground Delivery in Urban System'
-  authors: 'Songxin Lei, Chunming Ma, Haomin Wen, Yexin Li, Lizhenghe Chen, Qianyu Yang, Fugee Tsung, Lei Chen, Sijie Ruan*, Yuxuan Liang*'
-  venue: KDD 2026
-  year: 2026
-  is_journal: false
-  categories:
-  - stm
-  - others
-  image: /imgs/publications/2026-KDD-hierarchical-rl-delivery.jpg
   link: ''
 
 - title: Bayesian-Driven Graph Reasoning for Active Radio Map Construction
