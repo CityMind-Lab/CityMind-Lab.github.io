@@ -289,10 +289,13 @@ def main():
 
     yaml_path.parent.mkdir(parents=True, exist_ok=True)
     with open(yaml_path, 'w', encoding='utf-8') as f:
-        f.write('# Publications list. Edit this file; page loads it and renders automatically.\n')
+        f.write('# Publications source. After editing, run: python3 scripts/build_publications_json.py\n')
         f.write('# Schema: title, authors, venue, year (int or "before2020"), is_journal, categories, image, pdf_link, code_link?, dataset_link?\n\n')
         yaml.dump(out, f, allow_unicode=True, default_flow_style=False, sort_keys=False, width=1000)
-    print(f'Wrote {len(out)} publications to {yaml_path}')
+    from build_publications_json import build
+
+    build()
+    print(f'Wrote {len(out)} publications to {yaml_path} and rebuilt publications.json')
 
 
 if __name__ == '__main__':

@@ -41,6 +41,17 @@
     });
   };
 
+  site.loadJson = function (filename, fallback) {
+    return window.fetch(site.configUrl(filename)).then(function (response) {
+      if (!response.ok) {
+        throw new Error('Unable to load ' + filename);
+      }
+      return response.json();
+    }).then(function (value) {
+      return value == null ? fallback : value;
+    });
+  };
+
   site.ready = function (callback) {
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', callback, { once: true });
@@ -68,7 +79,7 @@
     });
   };
 
-  site.renderPublicationRows = function (container, entries, cloneEntries, yearLabel) {
+  site.renderPublicationRows = function (container, entries, yearLabel) {
     if (!container || !entries || !entries.length) return;
     var fragment = document.createDocumentFragment();
     for (var i = 0; i < entries.length; i += 2) {
@@ -85,8 +96,8 @@
       overlay.className = 'wp-block-themeisle-blocks-advanced-columns-overlay';
       var inner = document.createElement('div');
       inner.className = 'innerblocks-wrap';
-      inner.appendChild(cloneEntries ? entries[i].cloneNode(true) : entries[i]);
-      if (entries[i + 1]) inner.appendChild(cloneEntries ? entries[i + 1].cloneNode(true) : entries[i + 1]);
+      inner.appendChild(entries[i]);
+      if (entries[i + 1]) inner.appendChild(entries[i + 1]);
       row.appendChild(overlay);
       row.appendChild(inner);
       fragment.appendChild(row);

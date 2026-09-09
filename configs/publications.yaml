@@ -1,4 +1,4 @@
-# Publications list. Edit this file; page loads it and renders automatically.
+# Publications source. After editing, run: python3 scripts/build_publications_json.py
 # Schema: title, authors, venue (e.g. "TPAMI 2026" or "KDD 2026"), year (int or "before2020"),
 #         is_journal (true=blue venue, false=red), categories (list, see below), image, link? (paper URL, used on title)
 # categories: use at least one of [stm, time-series, multimodal, graph, survey, others]. Papers appear in the matching tab (e.g. stm -> Spatio-Temporal Data Mining). Same year, same category: journals (is_journal: true) are shown first.

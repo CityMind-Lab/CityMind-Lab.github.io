@@ -31,7 +31,7 @@
     row.className = entryRowClass;
     row.innerHTML = '<div class="wp-block-themeisle-blocks-advanced-columns-overlay"></div><div class="innerblocks-wrap">' +
       '<div class="wp-block-themeisle-blocks-advanced-column"><div class="wp-block-image"><figure class="alignleft size-large">' +
-      '<img decoding="async" width="1024" height="529" src="' + attr(pub.image) + '" alt="" sizes="(max-width: 1024px) 100vw, 1024px"></figure></div></div>' +
+      '<img loading="lazy" decoding="async" width="1024" height="529" src="' + attr(pub.image) + '" alt="" sizes="(max-width: 1024px) 100vw, 1024px"></figure></div></div>' +
       '<div class="wp-block-themeisle-blocks-advanced-column">' +
       '<div class="title"><span style="font-size: 16px; font-family: Roboto, sans-serif;">' + titleHtml + '</span></div>' +
       '<div class="author"><span style="font-family: Roboto, sans-serif; font-size: 16px;">' + authorHtml(pub.authors) + '</span></div>' +
@@ -39,6 +39,8 @@
     wrapper.appendChild(row);
     return wrapper;
   }
+  site.buildPublicationEntry = buildPubEntry;
+
   function run() {
     var mainTabs = document.getElementById('wp-block-themeisle-blocks-tabs-ed27d658');
     if (!mainTabs) return;
@@ -47,25 +49,42 @@
     var innerTabs = allContent.querySelector('.wp-block-themeisle-blocks-tabs');
     if (!innerTabs) return;
     var yearTabItems = innerTabs.querySelectorAll('.wp-block-themeisle-blocks-tabs-item');
-    site.loadYaml('publications.yaml', []).then(function (list) {
+    site.loadJson('publications.json', []).then(function (list) {
       if (!Array.isArray(list)) list = [];
       var byYear = {};
       list.forEach(function(pub) {
         var y = pub.year === 'before2020' || String(pub.year) === 'before2020' ? 'before2020' : String(pub.year);
         if (!byYear[y]) byYear[y] = [];
-        byYear[y].push(buildPubEntry(pub));
+        byYear[y].push(pub);
       });
-      yearOrder.forEach(function(y, idx) {
-        var content = yearTabItems[idx] ? yearTabItems[idx].querySelector('.wp-block-themeisle-blocks-tabs-item__content') : null;
-        if (!content) return;
+
+      function renderYear(index) {
+        var item = yearTabItems[index];
+        var content = item && item.querySelector('.wp-block-themeisle-blocks-tabs-item__content');
+        if (!content || content.getAttribute('data-rendered') === 'true') return;
         content.innerHTML = '';
-        var entries = byYear[y] || [];
+        var entries = (byYear[yearOrder[index]] || []).map(buildPubEntry);
         site.sortPublications(entries);
-        site.renderPublicationRows(content, entries, false);
+        site.renderPublicationRows(content, entries);
+        content.setAttribute('data-rendered', 'true');
+      }
+
+      site.publicationData = list;
+      renderYear(0);
+      innerTabs.addEventListener('click', function(event) {
+        var header = event.target.closest('.wp-block-themeisle-blocks-tabs-item__header');
+        var item = header && header.closest('.wp-block-themeisle-blocks-tabs-item');
+        var desktopHeader = event.target.closest('.wp-block-themeisle-blocks-tabs__header_item');
+        if (!item && desktopHeader && desktopHeader.closest('.wp-block-themeisle-blocks-tabs') === innerTabs) {
+          item = yearTabItems[[].indexOf.call(desktopHeader.parentNode.children, desktopHeader)];
+        }
+        var index = [].indexOf.call(yearTabItems, item);
+        if (index >= 0) renderYear(index);
       });
-      if (window.doPublicationsLayout) window.doPublicationsLayout();
       document.dispatchEvent(new CustomEvent('citymind:publications-ready'));
-    }).catch(function() { if (window.doPublicationsLayout) window.doPublicationsLayout(); });
+    }).catch(function(error) {
+      console.error('Unable to load publications.', error);
+    });
   }
   site.ready(run);
 })(window.CityMind);

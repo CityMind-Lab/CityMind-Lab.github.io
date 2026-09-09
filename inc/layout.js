@@ -2,14 +2,35 @@
  * Load shared header, footer, and head content into pages.
  * Sets current menu item based on location.pathname.
  * Script must be loaded from inc/layout.js (path is derived from script src).
- * The script is placed near the end of each page, so loading can start immediately.
+ * Loaded from <head> so shared-fragment requests start during HTML parsing.
  */
 (function() {
 	var script = document.currentScript;
 	if (!script) return;
 	var base = script.src.replace(/\/[^/]*$/, '');
-	var headerEl = document.getElementById('layout-header');
-	var footerEl = document.getElementById('layout-footer');
+	var cachePrefix = 'citymind-layout-v2:';
+
+	function cachedFragment(filename) {
+		var key = cachePrefix + filename;
+		try {
+			var cached = sessionStorage.getItem(key);
+			if (cached) return Promise.resolve(cached);
+		} catch (error) {}
+		return fetch(base + '/' + filename)
+			.then(function(response) {
+				if (!response.ok) throw new Error('Unable to load ' + filename);
+				return response.text();
+			})
+			.then(function(html) {
+				try { sessionStorage.setItem(key, html); } catch (error) {}
+				return html;
+			});
+	}
+
+	// Start head/header requests while the browser is still parsing <head>.
+	var headPromise = cachedFragment('head-common.html');
+	var headerPromise = cachedFragment('header.html');
+	var footerPromise = null;
 
 	// Determine base path for resources based on current page location
 	function getResourceBase() {
@@ -61,13 +82,13 @@
 		timeEl.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
 	}
 
-	function inject(html, into) {
+	function inject(html, into, isHeader) {
 		if (!into) return;
 		var wrap = document.createElement('div');
 		wrap.innerHTML = html.trim();
 		while (wrap.firstChild) into.appendChild(wrap.firstChild);
 		setCurrentNav(into);
-		if (into === headerEl) {
+		if (isHeader) {
 			updateTopbarDateTime();
 			setInterval(updateTopbarDateTime, 1000);
 		}
@@ -81,6 +102,10 @@
 		wrap.innerHTML = processedHtml.trim();
 		while (wrap.firstChild) {
 			var node = wrap.firstChild;
+			if (node.nodeType === 1 && node.id === 'otter-advanced-columns-style-inline-css' && document.getElementById('otter-advanced-columns-style-css')) {
+				wrap.removeChild(node);
+				continue;
+			}
 			if (node.nodeType === 1 && node.id && document.getElementById(node.id)) {
 				wrap.removeChild(node);
 				continue;
@@ -92,8 +117,7 @@
 	function loadHead() {
 		var headPlaceholder = document.getElementById('layout-head');
 		if (!headPlaceholder) return Promise.resolve();
-		return fetch(base + '/head-common.html')
-			.then(function(r) { return r.ok ? r.text() : Promise.reject(); })
+		return headPromise
 			.then(function(html) {
 				injectHead(html);
 				if (headPlaceholder.parentNode) {
@@ -103,19 +127,52 @@
 			.catch(function() { console.error('Failed to load head-common.html'); });
 	}
 
-	function load() {
-		Promise.all([
-			headerEl ? fetch(base + '/header.html').then(function(r) { return r.ok ? r.text() : Promise.reject(); }) : Promise.resolve(''),
-			footerEl ? fetch(base + '/footer.html').then(function(r) { return r.ok ? r.text() : Promise.reject(); }) : Promise.resolve(''),
-			loadHead()
-		]).then(function(results) {
-			if (headerEl && results[0]) inject(results[0], headerEl);
-			if (footerEl && results[1]) inject(results[1], footerEl);
+	var headerHtml = '';
+	var footerHtml = '';
+	var headerMounted = false;
+	var footerMounted = false;
+	var footerRequested = false;
+	var headerFailed = false;
+
+	function requestFooter() {
+		if (footerRequested) return;
+		footerRequested = true;
+		footerPromise = cachedFragment('footer.html');
+		footerPromise.then(function(html) {
+			footerHtml = html;
+			mountAvailable();
 		}).catch(function() {
-			if (headerEl) headerEl.innerHTML = '<p class="layout-load-error">Failed to load header.</p>';
-			if (footerEl) footerEl.innerHTML = '<p class="layout-load-error">Failed to load footer.</p>';
+			var target = document.getElementById('layout-footer');
+			if (target) target.innerHTML = '<p class="layout-load-error">Failed to load footer.</p>';
 		});
 	}
 
-	load();
+	function mountAvailable() {
+		var headerEl = document.getElementById('layout-header');
+		var footerEl = document.getElementById('layout-footer');
+		if (footerEl && !footerRequested) requestFooter();
+		if (!headerMounted && headerHtml && headerEl) {
+			inject(headerHtml, headerEl, true);
+			headerMounted = true;
+		} else if (!headerMounted && headerFailed && headerEl) {
+			headerEl.innerHTML = '<p class="layout-load-error">Failed to load header.</p>';
+			headerMounted = true;
+		}
+		if (!footerMounted && footerHtml && footerEl) {
+			inject(footerHtml, footerEl);
+			footerMounted = true;
+		}
+		if (headerMounted && footerMounted) observer.disconnect();
+	}
+
+	var observer = new MutationObserver(mountAvailable);
+	observer.observe(document.documentElement, { childList: true, subtree: true });
+	headerPromise.then(function(html) {
+		headerHtml = html;
+		mountAvailable();
+	}).catch(function() {
+		headerFailed = true;
+		mountAvailable();
+	});
+	loadHead();
 })();
