@@ -3,6 +3,13 @@
 <head><meta charset="UTF-8">
 <title>CityMind Lab – Hong Kong University of Science and Technology (Guangzhou)</title>
 <meta id="layout-head" data-base="">
+<script src="wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<link rel="stylesheet" id="parent-style-css" href="wp-content/themes/bloglo/style.css?ver=6.9.1" media="all">
+<link rel="stylesheet" id="child-style-css" href="wp-content/themes/blogmate/style.css?ver=6.9.1" media="all">
+<link rel="stylesheet" id="FontAwesome-css" href="wp-content/themes/bloglo/assets/css/all.min.css?ver=5.15.4" media="all">
+<link rel="stylesheet" id="bloglo-styles-css" href="wp-content/themes/bloglo/assets/css/style.min.css?ver=1.1.18" media="all">
+<link rel="stylesheet" id="bloglo-dynamic-styles-css" href="imgs/common/bloglo-dynamic-styles.css?ver=1769382155" media="all">
 <!-- Page-specific styles for index -->
 <style id="news-table-inline-css">
 .news-table-wrap { padding: 0 0 0.5em 0; }
@@ -26,6 +33,7 @@
 </style>
 <link rel="stylesheet" id="otter-advanced-columns-style-css" href="wp-content/plugins/otter-blocks/build/blocks/advanced-columns/style.css?ver=1f3cd78557ad425c7930" media="all">
 <link rel="stylesheet" id="otter-widgets-css" href="imgs/common/themeisle-gutenberg-widgets-1763968440.css?ver=3.1.4" media="all">
+<script src="inc/site.js"></script>
 </head>
 <body class="home wp-singular page-template-default page page-id-5 custom-background wp-custom-logo wp-embed-responsive wp-theme-bloglo wp-child-theme-blogmate bloglo-layout__fw-contained bloglo-header-layout-2 bloglo-menu-animation-squarebox bloglo-header__separators-none bloglo-blog-horizontal bloglo-page-title-align-left bloglo-no-sidebar entry-media-hover-style-1 bloglo-copyright-layout-1 is-section-heading-init-s2 is-footer-heading-init-s1 bloglo-input-supported validate-comment-form bloglo-menu-accessibility">
 
@@ -71,24 +79,7 @@
   <button type="button" class="simple-carousel__btn next" aria-label="下一张">›</button>
   <div class="simple-carousel__dots" id="home-carousel-dots"></div>
 </div>
-<script>
-(function(){
-  var el=document.getElementById('home-carousel');
-  if(!el)return;
-  var slides=el.querySelectorAll('.simple-carousel__slide');
-  var n=slides.length;
-  if(n===0)return;
-  var cur=0;
-  function go(i){ cur=(i+n)%n; slides.forEach(function(s,k){ s.classList.toggle('active',k===cur); }); dots.forEach(function(d,k){ d.classList.toggle('active',k===cur); }); }
-  var dotsWrap=document.getElementById('home-carousel-dots');
-  for(var i=0;i<n;i++){ var b=document.createElement('button'); b.setAttribute('type','button'); b.setAttribute('aria-label','Slide '+(i+1)); b.addEventListener('click',function(j){return function(){ go(j); };}(i)); dotsWrap.appendChild(b); }
-  var dots=dotsWrap.querySelectorAll('button');
-  dots[0].classList.add('active');
-  el.querySelector('.simple-carousel__btn.prev').addEventListener('click',function(){ go(cur-1); });
-  el.querySelector('.simple-carousel__btn.next').addEventListener('click',function(){ go(cur+1); });
-  setInterval(function(){ go(cur+1); },4000);
-})();
-</script>
+<script src="inc/home.js"></script>
 </div>
 
 
@@ -120,36 +111,7 @@
 </tbody>
 </table>
 </div>
-<script>
-(function(){
-  var tbody = document.getElementById('news-tbody');
-  if (!tbody) return;
-  var url = 'configs/news.yaml';
-  fetch(url).then(function(r){ return r.text(); }).then(function(text){
-    var items = [];
-    var blocks = text.split(/\n(?=-\s*date:)/);
-    for (var i = 0; i < blocks.length; i++) {
-      var dateM = blocks[i].match(/date:\s*"((?:[^"\\]|\\.)*)"/);
-      var contentM = blocks[i].match(/content:\s*"((?:[^"\\]|\\.)*)"/);
-      if (dateM && contentM) {
-        items.push({
-          date: dateM[1].replace(/\\"/g, '"'),
-          content: contentM[1].replace(/\\"/g, '"').replace(/\\n/g, '\n')
-        });
-      }
-    }
-    var style = 'font-size: 16px; font-family: helvetica, arial, sans-serif;';
-    function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-    var h = '';
-    for (var j = 0; j < items.length; j++) {
-      h += '<tr><th style="width: 10.1818%;"><p><span style="'+style+'">'+esc(items[j].date.trim())+'</span></p></th><td style="width: 88.8485%;"><p><span style="'+style+'">'+items[j].content.trim()+'</span></p></td></tr>';
-    }
-    tbody.innerHTML = h || '<tr><td colspan="2" style="text-align:center;padding:1em;color:#666;">No news.</td></tr>';
-  }).catch(function(){
-    tbody.innerHTML = '<tr><td colspan="2" style="text-align:center;padding:1em;color:#999;">Failed to load news.</td></tr>';
-  });
-})();
-</script>
+<script src="inc/news.js"></script>
 </div><!-- END .entry-content -->
 
 
@@ -172,6 +134,7 @@
 </div><!-- END #page -->
 
 <script src="inc/layout.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/imgs/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/blogmate/*","/wp-content/themes/bloglo/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
@@ -221,14 +184,5 @@ var bloglo_vars = {"ajaxurl":"","nonce":"80b3689cbd","responsive-breakpoint":"10
 <script src="wp-includes/js/dist/vendor/regenerator-runtime.min.js?ver=0.14.1" id="regenerator-runtime-js"></script>
 <script src="wp-content/plugins/essential-blocks/assets/admin/controls/frontend-controls.js?ver=2f38b7c53b4bda8d2bb4" id="essential-blocks-controls-frontend-js"></script>
 <script src="wp-content/plugins/essential-blocks/assets/blocks/slider/frontend.js?ver=6e71aa83a0537f23037d" id="essential-blocks-slider-frontend-js"></script>
-<script id="wp-emoji-settings" type="application/json">
-{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":""}}
-</script>
-<script type="module">
-/*! This file is auto-generated */
-const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(window._wpemojiSettings=a,"wpEmojiSettingsSupports"),s=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const a=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===a[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,a){let r;const o=(r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),s=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(e=>{s[e]=t(o,e,n,a)}),s}function r(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}a.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),c.toString(),p.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"});const r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=e=>{i(n=e.data),r.terminate(),t(n)})}catch(e){}i(n=f(s,u,c,p))}t(n)}).then(e=>{for(const n in e)a.supports[n]=e[n],a.supports.everything=a.supports.everything&&a.supports[n],"flag"!==n&&(a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&a.supports[n]);var t;a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&!a.supports.flag,a.supports.everything||((t=a.source||{}).concatemoji?r(t.concatemoji):t.wpemoji&&t.twemoji&&(r(t.twemoji),r(t.wpemoji)))});
-//# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
-</script>
-
 </body>
 </html>

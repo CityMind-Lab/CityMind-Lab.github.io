@@ -2,6 +2,7 @@
  * Load shared header, footer, and head content into pages.
  * Sets current menu item based on location.pathname.
  * Script must be loaded from inc/layout.js (path is derived from script src).
+ * The script is placed near the end of each page, so loading can start immediately.
  */
 (function() {
 	var script = document.currentScript;
@@ -12,6 +13,9 @@
 
 	// Determine base path for resources based on current page location
 	function getResourceBase() {
+		if (window.CityMind && typeof window.CityMind.resourceBase === 'function') {
+			return window.CityMind.resourceBase();
+		}
 		var path = location.pathname;
 		if (path.indexOf('/pages/') !== -1) {
 			return '../';
@@ -76,7 +80,12 @@
 		var wrap = document.createElement('div');
 		wrap.innerHTML = processedHtml.trim();
 		while (wrap.firstChild) {
-			head.appendChild(wrap.firstChild);
+			var node = wrap.firstChild;
+			if (node.nodeType === 1 && node.id && document.getElementById(node.id)) {
+				wrap.removeChild(node);
+				continue;
+			}
+			head.appendChild(node);
 		}
 	}
 
@@ -108,6 +117,5 @@
 		});
 	}
 
-	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
-	else load();
+	load();
 })();

@@ -3,6 +3,14 @@
 <head><meta charset="UTF-8">
 <title>Datasets – CityMind Lab</title>
 <meta id="layout-head" data-base="../">
+<script src="../wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="../wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<link rel="stylesheet" id="parent-style-css" href="../wp-content/themes/bloglo/style.css?ver=6.9.1" media="all">
+<link rel="stylesheet" id="child-style-css" href="../wp-content/themes/blogmate/style.css?ver=6.9.1" media="all">
+<link rel="stylesheet" id="FontAwesome-css" href="../wp-content/themes/bloglo/assets/css/all.min.css?ver=5.15.4" media="all">
+<link rel="stylesheet" id="bloglo-styles-css" href="../wp-content/themes/bloglo/assets/css/style.min.css?ver=1.1.18" media="all">
+<link rel="stylesheet" id="bloglo-dynamic-styles-css" href="../imgs/common/bloglo-dynamic-styles.css?ver=1769382155" media="all">
+<script src="../inc/site.js"></script>
 </head>
 
 <body class="archive category category-datasets category-4 custom-background wp-custom-logo wp-embed-responsive wp-theme-bloglo wp-child-theme-blogmate bloglo-layout__fw-contained bloglo-header-layout-2 bloglo-menu-animation-squarebox bloglo-header__separators-none bloglo-blog-horizontal bloglo-page-title-align-left bloglo-no-sidebar entry-media-hover-style-1 bloglo-copyright-layout-1 is-section-heading-init-s2 is-footer-heading-init-s1 bloglo-input-supported validate-comment-form bloglo-menu-accessibility">
@@ -59,26 +67,8 @@
 			<div id="datasets-root" class="datasets-grid">
 				<div class="datasets-loading">Loading…</div>
 			</div>
-			<script type="application/json" id="datasets-config">[{"id":"largest","title":"LargeST","link":"/pages/dataset-pages.html?name=largest","image":"/imgs/datasets/largest.jpg","summary":"A Benchmark Dataset for Large-Scale Traffic Forecasting."},{"id":"happy-valley","title":"Happy Valley","link":"/pages/dataset-pages.html?name=happy-valley","image":"/imgs/common/happy-valley.jpg","summary":"Dynamic Public Resource Allocation based on Human Mobility Prediction."},{"id":"lade","title":"LaDe","link":"/pages/dataset-pages.html?name=lade","image":"/imgs/common/lade-1.jpg","summary":"The First Comprehensive Last-mile Delivery Dataset from Industry."}]</script>
-			<script>
-			(function(){
-				var root = document.getElementById('datasets-root');
-				if (!root) return;
-				var el = document.getElementById('datasets-config');
-				var list = [];
-				try { if (el && el.textContent) list = JSON.parse(el.textContent); } catch(e) {}
-				if (!Array.isArray(list)) list = [];
-				function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-				function card(d){
-					var link = (d.link||'').replace(/"/g,'&quot;');
-					var img = (d.image||'').replace(/"/g,'&quot;');
-					var title = esc(d.title);
-					var summary = esc(d.summary||'');
-					return '<article class="dataset-card"><a href="'+link+'" class="entry-image-link"><img src="'+img+'" alt="'+title+'" loading="lazy" decoding="async"></a><div class="card-body"><h4 class="entry-title"><a href="'+link+'" title="'+title+'" rel="bookmark">'+title+'</a></h4><p class="entry-summary">'+summary+'</p></div></article>';
-				}
-				root.innerHTML = list.length ? list.map(card).join('') : '<div class="datasets-loading">No datasets.</div>';
-			})();
-			</script>
+			<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+			<script src="../inc/datasets.js"></script>
 
 		</main><!-- #content .site-content -->
 

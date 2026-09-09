@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""
-One-off script to extract publications from pages/publications.html
-and write configs/publications.yaml. Run from project root.
+"""Legacy importer for migrating a static publications page to YAML.
+
+The live site now treats ``configs/publications.yaml`` as its source of truth;
+use this script only when importing a legacy HTML export.
 Requires: pip install beautifulsoup4 pyyaml
 """
 import re
@@ -242,6 +243,9 @@ def main():
     if not all_content:
         print('All content not found', file=sys.stderr)
         sys.exit(1)
+    if not find_paper_columns(all_content):
+        print('No static publication entries found; configs/publications.yaml is already the source of truth.', file=sys.stderr)
+        sys.exit(0)
     inner_tabs = all_content.find(class_=lambda c: c and 'wp-block-themeisle-blocks-tabs' in (c if isinstance(c, list) else [c]))
     if not inner_tabs:
         print('Inner tabs not found', file=sys.stderr)

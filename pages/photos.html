@@ -3,10 +3,18 @@
 <head><meta charset="UTF-8">
 <title>Photos – CityMind Lab</title>
 <meta id="layout-head" data-base="../">
+<script src="../wp-includes/js/jquery/jquery.min.js?ver=3.7.1" id="jquery-core-js"></script>
+<script src="../wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1" id="jquery-migrate-js"></script>
+<link rel="stylesheet" id="parent-style-css" href="../wp-content/themes/bloglo/style.css?ver=6.9.1" media="all">
+<link rel="stylesheet" id="child-style-css" href="../wp-content/themes/blogmate/style.css?ver=6.9.1" media="all">
+<link rel="stylesheet" id="FontAwesome-css" href="../wp-content/themes/bloglo/assets/css/all.min.css?ver=5.15.4" media="all">
+<link rel="stylesheet" id="bloglo-styles-css" href="../wp-content/themes/bloglo/assets/css/style.min.css?ver=1.1.18" media="all">
+<link rel="stylesheet" id="bloglo-dynamic-styles-css" href="../imgs/common/bloglo-dynamic-styles.css?ver=1769382155" media="all">
 <link rel="stylesheet" id="wp-block-gallery-css" href="../wp-includes/blocks/gallery/style.min.css?ver=6.9.1" media="all">
 <style id="wp-block-gallery-theme-inline-css">
 .blocks-gallery-caption{color:#555;font-size:13px;text-align:center}.is-dark-theme .blocks-gallery-caption{color:#ffffffa6}
 </style>
+<script src="../inc/site.js"></script>
 </head>
 
 <body class="wp-singular page-template-default page page-id-769 custom-background wp-custom-logo wp-embed-responsive wp-theme-bloglo wp-child-theme-blogmate bloglo-layout__fw-contained bloglo-header-layout-2 bloglo-menu-animation-squarebox bloglo-header__separators-none bloglo-page-title-align-left bloglo-no-sidebar entry-media-hover-style-1 bloglo-copyright-layout-1 is-section-heading-init-s2 is-footer-heading-init-s1 bloglo-input-supported validate-comment-form bloglo-menu-accessibility">
@@ -98,55 +106,6 @@ var bloglo_vars = {"ajaxurl":"","nonce":"80b3689cbd","responsive-breakpoint":"10
 </script>
 <script src="../wp-content/themes/bloglo/assets/js/bloglo.min.js?ver=1.1.18" id="bloglo-js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
-<script>
-(function(){
-  var configUrl='configs/photos.yaml';
-  if(document.location.pathname.indexOf('/pages/')!==-1||document.location.pathname.endsWith('photos.html')){configUrl='../configs/photos.yaml';}
-  var spacer='<div style="height:18px" aria-hidden="true" class="wp-block-spacer"></div>';
-  function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-  function attr(s){return String(s||'').replace(/"/g,'&quot;');}
-  function run(){
-    var root=document.getElementById('photos-root');
-    if(!root)return;
-    fetch(configUrl).then(function(r){return r.text();}).then(function(text){
-      var cfg={};
-      if(typeof jsyaml!=='undefined')cfg=jsyaml.load(text)||{};
-      var heroTitle=cfg.hero_title||'Photos &amp; Videos';
-      var html='<div id="wp-block-themeisle-blocks-advanced-columns-2c60bc77" class="wp-block-themeisle-blocks-advanced-columns has-1-columns has-desktop-equal-layout has-tablet-equal-layout has-mobile-collapsedRows-layout has-reverse-columns-mobile has-vertical-center ticss-c00aadba" style="display:flex;align-items:center;justify-content:center;position:relative;height:130px;min-height:130px;padding-top:24px;padding-bottom:24px;box-sizing:border-box"><div class="wp-block-themeisle-blocks-advanced-columns-overlay" style="background:#000;opacity:0.3"></div><div class="innerblocks-wrap" style="display:flex;align-items:center;justify-content:center;text-align:center;width:100%;height:100%;box-sizing:border-box"><div class="wp-block-themeisle-blocks-advanced-column" style="display:flex;align-items:center;justify-content:center;text-align:center;width:100%;height:100%;box-sizing:border-box"><h1 id="wp-block-themeisle-blocks-advanced-heading-5d5675df" class="wp-block-themeisle-blocks-advanced-heading" style="text-align:center;margin:0">'+esc(heroTitle)+'</h1></div></div></div>';
-      var albums=cfg.albums||[];
-      for(var i=0;i<albums.length;i++){
-        var a=albums[i];
-        html+=spacer+'<div class="wp-block-themeisle-blocks-advanced-columns has-2-columns has-desktop-equal-layout has-tablet-equal-layout has-mobile-equal-layout has-vertical-unset"><div class="wp-block-themeisle-blocks-advanced-columns-overlay"></div><div class="innerblocks-wrap"><div class="wp-block-themeisle-blocks-advanced-column"><h6 class="wp-block-heading">'+esc(a.title)+'</h6></div><div class="wp-block-themeisle-blocks-advanced-column"><h6 class="wp-block-heading has-text-align-right">'+esc(a.location)+'</h6></div></div></div>';
-        var imgs=a.images||[];
-        var colClass=imgs.length<=4?'columns-4':'columns-default';
-        html+='<figure class="wp-block-gallery has-nested-images '+colClass+' is-cropped is-layout-flex wp-block-gallery-is-layout-flex">';
-        for(var j=0;j<imgs.length;j++){
-          var img=imgs[j];
-          var src=img.src||'';
-          var w=img.width||1024;
-          var h=img.height||768;
-          var loadAttr=(i===0&&j===0)?' fetchpriority="high"':' loading="lazy"';
-          html+='<figure class="wp-block-image size-large"><img'+loadAttr+' decoding="async" width="'+w+'" height="'+h+'" src="'+attr(src)+'" alt="" class="wp-image-'+((i*10)+j)+'" srcset="'+attr(src)+' '+w+'w" sizes="(max-width: '+w+'px) 100vw, '+w+'px"></figure>';
-        }
-        html+='</figure>';
-      }
-      html+=spacer;
-      root.innerHTML=html;
-    }).catch(function(){
-      root.innerHTML='<div class="photos-loading">Failed to load config. Check configs/photos.yaml.</div>';
-    });
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();
-})();
-</script>
-<script id="wp-emoji-settings" type="application/json">
-{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":""}}
-</script>
-<script type="module">
-/*! This file is auto-generated */
-const a=JSON.parse(document.getElementById("wp-emoji-settings").textContent),o=(window._wpemojiSettings=a,"wpEmojiSettingsSupports"),s=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(o,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const a=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===a[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,a){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!a(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,a){let r;const o=(r="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),s=(o.textBaseline="top",o.font="600 32px Arial",{});return e.forEach(e=>{s[e]=t(o,e,n,a)}),s}function r(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}a.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(o));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(s),u.toString(),c.toString(),p.toString()].join(",")+"));",a=new Blob([e],{type:"text/javascript"});const r=new Worker(URL.createObjectURL(a),{name:"wpTestEmojiSupports"});return void(r.onmessage=e=>{i(n=e.data),r.terminate(),t(n)})}catch(e){}i(n=f(s,u,c,p))}t(n)}).then(e=>{for(const n in e)a.supports[n]=e[n],a.supports.everything=a.supports.everything&&a.supports[n],"flag"!==n&&(a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&a.supports[n]);var t;a.supports.everythingExceptFlag=a.supports.everythingExceptFlag&&!a.supports.flag,a.supports.everything||((t=a.source||{}).concatemoji?r(t.concatemoji):t.wpemoji&&t.twemoji&&(r(t.twemoji),r(t.wpemoji)))});
-//# sourceURL=/wp-includes/js/wp-emoji-loader.min.js
-</script>
-
+<script src="../inc/photos.js"></script>
 </body>
 </html>
