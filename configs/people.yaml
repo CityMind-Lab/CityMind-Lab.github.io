@@ -161,12 +161,7 @@ mphil_students:
     period: 2025-Present
     research: Urban sensing, Reinforcement learning
 
-research_assistant:
-  - name: Liwei Deng
-    image: /imgs/people/liwei-deng.jpg
-    degree_from: SZU
-    period: 2025-Present
-    research: Federated Learning, Time Series Forecasting
+research_assistant: []
 
 research_interns:
   - name: Yongqi Pan
