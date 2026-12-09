@@ -72,11 +72,6 @@ phd_students:
     degree_from: UCPH
     period: 2024-Present
     research: Spatio-Temporal Data Mining, Multimodal Learning
-  - name: Junjie Qiu
-    image: /imgs/people/junjie-qiu.jpg
-    degree_from: SUSTech
-    period: 2026-Present
-    research: Physical AI
   - name: Siru Zhong
     image: /imgs/people/siru-zhong.jpg
     link: "https://siruzhong.github.io/"
@@ -100,6 +95,11 @@ phd_students:
     degree_from: JLU
     period: 2025-Present
     research: Computer Vision, Representation Learning
+  - name: Junjie Qiu
+    image: /imgs/people/junjie-qiu.jpg
+    degree_from: SUSTech
+    period: 2026-Present
+    research: Physical AI
 
 mphil_students:
   - name: Ziyu Zhou
